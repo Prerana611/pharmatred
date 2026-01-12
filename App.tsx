@@ -68,28 +68,28 @@ const RegistrationFlow: React.FC<{ onComplete: (role: 'buyer' | 'seller') => voi
 
   return (
 
-    <div className=" max-w-4xl mx-auto flex flex-col justify-center animate-in fade-in zoom-in-95 duration-500">
-      <div className="glass rounded-[40px] shadow-2xl p-6  relative border-white/60 backdrop-blur-xl bg-white/60 overflow-y-auto custom-scrollbar" style={{ minWidth: '500px' }}>
+    <div className="w-full max-w-4xl mx-auto flex flex-col justify-center animate-in fade-in zoom-in-95 duration-500 px-4 sm:px-6">
+      <div className="glass rounded-[40px] shadow-2xl p-4 sm:p-6 w-full relative border-white/60 backdrop-blur-xl bg-white/60 overflow-y-auto custom-scrollbar">
 
         {/* Brand Header */}
-        <div className="mb-6 text-center">
-          <h2 className="text-2xl font-black text-slate-900 tracking-tight mb-1">Join MediTrade</h2>
+        <div className="mb-4 sm:mb-6 text-center">
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mb-1">Join MediTrade</h2>
           <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px]">Step {step} of {steps.length}: {steps[step - 1]}</p>
         </div>
 
         {/* Stepper */}
-        <div className="mb-6">
+        <div className="mb-4 sm:mb-6">
           <div className="h-1.5 bg-slate-100 rounded-full overflow-hidden w-full">
             <div className="h-full bg-emerald-500 transition-all duration-500 ease-out shadow-[0_0_10px_rgba(16,185,129,0.5)]" style={{ width: `${progress}%` }} />
           </div>
         </div>
 
         {/* content area */}
-        <div className="min-h-[250px]">
+        <div className="min-h-[200px] sm:min-h-[250px]">
           {/* Step 1: Role Selection */}
           {step === 1 && (
             <div className="flex justify-center items-center">
-              <div className="grid grid-cols-2 gap-5 max-w-lg w-full">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-lg w-full">
                 {[
                   { id: 'buyer', label: 'Buyer', desc: 'Sourcing APIs & Generics', icon: 'M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z' },
                   { id: 'seller', label: 'Seller', desc: 'Listing Inventory & Compliance', icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4' }
@@ -97,7 +97,7 @@ const RegistrationFlow: React.FC<{ onComplete: (role: 'buyer' | 'seller') => voi
                   <button
                     key={type.id}
                     onClick={() => { setRole(type.id as any); handleNext(); }}
-                    className="group relative h-44 rounded-[28px] bg-white border-2 border-slate-100 hover:border-emerald-500 hover:shadow-2xl hover:shadow-emerald-50/50 transition-all flex flex-col items-center justify-center gap-3 hover:-translate-y-2"
+                    className="group relative h-40 sm:h-44 rounded-[28px] bg-white border-2 border-slate-100 hover:border-emerald-500 hover:shadow-2xl hover:shadow-emerald-50/50 transition-all flex flex-col items-center justify-center gap-3 hover:-translate-y-2"
                   >
                     <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center text-slate-400 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300">
                       <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={type.icon} /></svg>
@@ -114,20 +114,20 @@ const RegistrationFlow: React.FC<{ onComplete: (role: 'buyer' | 'seller') => voi
 
           {/* Step 2: Basic Info */}
           {step === 2 && (
-            <div className="max-w-md mx-auto px-4 space-y-5">
+            <div className="max-w-md mx-auto px-2 sm:px-4 space-y-4 sm:space-y-5">
               <div>
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">Company Admin Name</label>
-                <input type="text" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 focus:bg-white outline-none transition-all" placeholder="John Doe" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} />
+                <input type="text" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 focus:bg-white outline-none transition-all" placeholder="John Doe" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} />
               </div>
               <div>
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">Corporate Email</label>
-                <input type="email" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 focus:bg-white outline-none transition-all" placeholder="admin@company.com" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} />
+                <input type="email" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 focus:bg-white outline-none transition-all" placeholder="admin@company.com" value={formData.email} onChange={e => setFormData({ ...formData, email: e.target.value })} />
               </div>
               <div>
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">Security Password</label>
-                <input type="password" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 focus:bg-white outline-none transition-all" placeholder="••••••••" value={formData.password} onChange={e => setFormData({ ...formData, password: e.target.value })} />
+                <input type="password" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 focus:bg-white outline-none transition-all" placeholder="••••••••" value={formData.password} onChange={e => setFormData({ ...formData, password: e.target.value })} />
               </div>
-              <button onClick={handleNext} className="w-full bg-slate-900 text-white py-3 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl hover:bg-emerald-600 hover:shadow-emerald-200 transition-all mt-5">
+              <button onClick={handleNext} className="w-full bg-slate-900 text-white py-2.5 sm:py-3 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl hover:bg-emerald-600 hover:shadow-emerald-200 transition-all mt-4 sm:mt-5">
                 Next Step
               </button>
             </div>
@@ -135,46 +135,46 @@ const RegistrationFlow: React.FC<{ onComplete: (role: 'buyer' | 'seller') => voi
 
           {/* Step 3: Company Details */}
           {step === 3 && (
-            <div className="max-w-2xl mx-auto px-4 space-y-5">
-              <div className="grid grid-cols-2 gap-5">
+            <div className="max-w-2xl mx-auto px-2 sm:px-4 space-y-4 sm:space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">Company Name</label>
-                  <input type="text" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" placeholder="Pharma Corp" value={formData.companyName} onChange={e => setFormData({ ...formData, companyName: e.target.value })} />
+                  <input type="text" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" placeholder="Pharma Corp" value={formData.companyName} onChange={e => setFormData({ ...formData, companyName: e.target.value })} />
                 </div>
                 <div>
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">Type</label>
-                  <select className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" value={formData.companyType} onChange={e => setFormData({ ...formData, companyType: e.target.value })}>
+                  <select className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" value={formData.companyType} onChange={e => setFormData({ ...formData, companyType: e.target.value })}>
                     <option value="manufacturer">Manufacturer</option>
                     <option value="distributor">Distributor</option>
                     <option value="wholesaler">Wholesaler</option>
                   </select>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">Website URL</label>
-                  <input type="text" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" placeholder="https://..." value={formData.website} onChange={e => setFormData({ ...formData, website: e.target.value })} />
+                  <input type="text" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" placeholder="https://..." value={formData.website} onChange={e => setFormData({ ...formData, website: e.target.value })} />
                 </div>
                 <div>
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">Year Est.</label>
-                  <input type="number" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" placeholder="YYYY" value={formData.year_established} onChange={e => setFormData({ ...formData, year_established: e.target.value })} />
+                  <input type="number" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" placeholder="YYYY" value={formData.year_established} onChange={e => setFormData({ ...formData, year_established: e.target.value })} />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 <div>
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">GST Number</label>
-                  <input type="text" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" placeholder="27AAACP1234..." value={formData.gst} onChange={e => setFormData({ ...formData, gst: e.target.value })} />
+                  <input type="text" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" placeholder="27AAACP1234..." value={formData.gst} onChange={e => setFormData({ ...formData, gst: e.target.value })} />
                 </div>
                 <div>
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">Drug License No.</label>
-                  <input type="text" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" placeholder="MH-MZ4-..." value={formData.drug_license} onChange={e => setFormData({ ...formData, drug_license: e.target.value })} />
+                  <input type="text" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none" placeholder="MH-MZ4-..." value={formData.drug_license} onChange={e => setFormData({ ...formData, drug_license: e.target.value })} />
                 </div>
               </div>
               <div>
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">Corporate Address</label>
-                <textarea className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none resize-none h-20" placeholder="123 Business Park..." value={formData.address} onChange={e => setFormData({ ...formData, address: e.target.value })} />
+                <textarea className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none resize-none h-20" placeholder="123 Business Park..." value={formData.address} onChange={e => setFormData({ ...formData, address: e.target.value })} />
               </div>
-              <button onClick={() => role === 'seller' ? handleNext() : onComplete('buyer')} className="w-full bg-slate-900 text-white py-3 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl hover:bg-emerald-600 transition-all mt-4">
+              <button onClick={() => role === 'seller' ? handleNext() : onComplete('buyer')} className="w-full bg-slate-900 text-white py-2.5 sm:py-3 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl hover:bg-emerald-600 transition-all mt-4">
                 {role === 'seller' ? 'Next: Compliance' : 'Complete Registration'}
               </button>
             </div>
@@ -182,24 +182,24 @@ const RegistrationFlow: React.FC<{ onComplete: (role: 'buyer' | 'seller') => voi
 
           {/* Step 4: Documents */}
           {step === 4 && role === 'seller' && (
-            <div className="max-w-2xl mx-auto px-4 space-y-5">
+            <div className="max-w-2xl mx-auto px-2 sm:px-4 space-y-4 sm:space-y-5">
               <div className="space-y-4">
                 {['Drug License (20B/21B)', 'GST Certificate', 'GMP Certificate'].map((doc, idx) => (
-                  <div key={idx} className="bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl p-4 flex items-center justify-between hover:border-emerald-400 hover:bg-emerald-50/20 transition-all cursor-pointer group">
-                    <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-slate-400 group-hover:text-emerald-500 shadow-sm">
+                  <div key={idx} className="bg-slate-50 border-2 border-dashed border-slate-200 rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 hover:border-emerald-400 hover:bg-emerald-50/20 transition-all cursor-pointer group">
+                    <div className="flex items-center gap-3 sm:gap-4 w-full sm:w-auto">
+                      <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-slate-400 group-hover:text-emerald-500 shadow-sm flex-shrink-0">
                         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                       </div>
-                      <div>
-                        <p className="font-bold text-slate-900 text-sm">{doc}</p>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-bold text-slate-900 text-xs sm:text-sm truncate">{doc}</p>
                         <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Pending Upload</p>
                       </div>
                     </div>
-                    <button className="text-[10px] font-black text-emerald-600 uppercase border border-emerald-200 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors">Upload</button>
+                    <button className="text-[10px] font-black text-emerald-600 uppercase border border-emerald-200 px-3 py-1.5 rounded-lg hover:bg-emerald-600 hover:text-white transition-colors w-full sm:w-auto flex-shrink-0">Upload</button>
                   </div>
                 ))}
               </div>
-              <button onClick={() => onComplete('seller')} className="w-full bg-emerald-600 text-white py-3 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl shadow-emerald-200 hover:bg-emerald-700 transition-all mt-5">
+              <button onClick={() => onComplete('seller')} className="w-full bg-emerald-600 text-white py-2.5 sm:py-3 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl shadow-emerald-200 hover:bg-emerald-700 transition-all mt-4 sm:mt-5">
                 Submit Application
               </button>
             </div>
@@ -207,7 +207,7 @@ const RegistrationFlow: React.FC<{ onComplete: (role: 'buyer' | 'seller') => voi
         </div>
 
         {/* Footer Navigation */}
-        <div className="mt-6 flex justify-center items-center border-t border-slate-100/50 pt-6">
+        <div className="mt-4 sm:mt-6 flex justify-center items-center border-t border-slate-100/50 pt-4 sm:pt-6">
           {step > 1 ? (
             <button onClick={handleBack} className="text-slate-400 font-bold uppercase tracking-widest text-xs hover:text-slate-900 flex items-center gap-2">
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
@@ -1276,10 +1276,14 @@ export default function App() {
             <>
               <div className={`transition-all duration-700 ease-in-out flex flex-col h-full ${viewState === ViewState.HERO ? 'w-full max-w-2xl mx-auto justify-center' : 'w-1/3 min-w-[360px] order-last'}`}>
                 {/* Chatbox UI */}
-                <div className="glass mt-12 p-8 lg:p-10 rounded-[48px] shadow-2xl flex flex-col h-fit border-white/60 relative mx-auto w-full max-w-2xl">
-                  <h1 className={`font-black transition-all duration-500 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent ${viewState === ViewState.HERO ? 'text-4xl lg:text-5xl mb-4 text-center leading-[1.1]' : 'text-2xl mb-2'}`}>
+                <div className={`glass p-8 lg:p-10 rounded-[48px] shadow-2xl flex flex-col h-fit border-white/60 relative mx-auto w-full max-w-2xl ${viewState === ViewState.HERO ? ' mt-16' : ' mt-16'}`}>
+                  <h1 className={`font-black transition-all duration-500 bg-gradient-to-br from-slate-900 to-slate-600 bg-clip-text text-transparent ${viewState === ViewState.HERO ? 'text-4xl lg:text-5xl mb-4 text-center leading-[1.1]' : 'text-2xl mb-2 pl-16 ml-6'}`}>
                     {viewState === ViewState.HERO ? 'How can we help your pharma business?' : 'Riya AI Core'}
                   </h1>
+
+                  <p className="text-slate-500 text-[14px] font-medium leading-relaxed mb-8 text-center px-4">
+                    Smart procurement and seamless listing for verified providers.
+                  </p>
 
                   <form onSubmit={handleChatSubmit} className="relative group shrink-0 mb-3">
                     <input
@@ -1374,7 +1378,7 @@ export default function App() {
                     <div className="flex flex-col h-full w-full">
                       <div className="flex justify-between items-end mb-8 px-4 shrink-0">
                         <div>
-                          <h2 className="text-4xl font-black text-slate-900 tracking-tighter">Marketplace Index</h2>
+                          <h2 className="text-4xl font-black text-slate-900 tracking-tighter">Marketplace</h2>
                           <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-1">Found {filteredProducts.length} Results</p>
                         </div>
                       </div>
@@ -1406,14 +1410,14 @@ export default function App() {
 
                   {viewState === ViewState.BUYER_DASHBOARD && (
                     <div className="flex flex-col h-full overflow-hidden mt-8 lg:mt-12">
-                      <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-8 px-4 uppercase">Buyer Console</h2>
+                      <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-8 px-4 uppercase">Buyer Dashboard</h2>
                       <BuyerConsole orders={orders} inquiries={inquiries} rfqs={rfqs} onPostRFQ={() => setShowPostRFQ(true)} />
                     </div>
                   )}
 
                   {viewState === ViewState.SELLER_DASHBOARD && (
                     <div className="flex flex-col h-full overflow-hidden mt-8 lg:mt-12">
-                      <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-8 px-4 uppercase">Supplier Console</h2>
+                      <h2 className="text-4xl font-black text-slate-900 tracking-tighter mb-8 px-4 uppercase">Supplier Dashboard</h2>
                       <SellerConsole
                         products={products}
                         inquiries={inquiries}
