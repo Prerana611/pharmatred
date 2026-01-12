@@ -68,8 +68,16 @@ const RegistrationFlow: React.FC<{ onComplete: (role: 'buyer' | 'seller') => voi
 
   return (
 
-    <div className="w-full max-w-4xl mx-auto flex flex-col justify-center animate-in fade-in zoom-in-95 duration-500 px-4 sm:px-6">
-      <div className="glass rounded-[40px] shadow-2xl p-4 sm:p-6 w-full relative border-white/60 backdrop-blur-xl bg-white/60 overflow-y-auto custom-scrollbar">
+    <div className="w-full max-w-2xl mx-auto flex flex-col justify-center animate-in fade-in zoom-in-95 duration-500 px-4 sm:px-6">
+      <div className="glass rounded-[40px] shadow-2xl 
+  p-4 sm:p-6 
+  w-full 
+  relative 
+  border-white/60 
+  backdrop-blur-xl 
+  bg-white/60 
+  flex flex-col
+  max-h-[85vh]">
 
         {/* Brand Header */}
         <div className="mb-4 sm:mb-6 text-center">
@@ -85,7 +93,7 @@ const RegistrationFlow: React.FC<{ onComplete: (role: 'buyer' | 'seller') => voi
         </div>
 
         {/* content area */}
-        <div className="min-h-[200px] sm:min-h-[250px]">
+        <div className="flex-1 overflow-y-auto custom-scrollbar pr-2">
           {/* Step 1: Role Selection */}
           {step === 1 && (
             <div className="flex justify-center items-center">
@@ -127,9 +135,7 @@ const RegistrationFlow: React.FC<{ onComplete: (role: 'buyer' | 'seller') => voi
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">Security Password</label>
                 <input type="password" className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 focus:bg-white outline-none transition-all" placeholder="••••••••" value={formData.password} onChange={e => setFormData({ ...formData, password: e.target.value })} />
               </div>
-              <button onClick={handleNext} className="w-full bg-slate-900 text-white py-2.5 sm:py-3 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl hover:bg-emerald-600 hover:shadow-emerald-200 transition-all mt-4 sm:mt-5">
-                Next Step
-              </button>
+
             </div>
           )}
 
@@ -174,9 +180,7 @@ const RegistrationFlow: React.FC<{ onComplete: (role: 'buyer' | 'seller') => voi
                 <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5 block ml-2">Corporate Address</label>
                 <textarea className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl p-2.5 sm:p-3 font-bold text-sm text-slate-900 focus:border-emerald-500 outline-none resize-none h-20" placeholder="123 Business Park..." value={formData.address} onChange={e => setFormData({ ...formData, address: e.target.value })} />
               </div>
-              <button onClick={() => role === 'seller' ? handleNext() : onComplete('buyer')} className="w-full bg-slate-900 text-white py-2.5 sm:py-3 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl hover:bg-emerald-600 transition-all mt-4">
-                {role === 'seller' ? 'Next: Compliance' : 'Complete Registration'}
-              </button>
+
             </div>
           )}
 
@@ -199,25 +203,124 @@ const RegistrationFlow: React.FC<{ onComplete: (role: 'buyer' | 'seller') => voi
                   </div>
                 ))}
               </div>
-              <button onClick={() => onComplete('seller')} className="w-full bg-emerald-600 text-white py-2.5 sm:py-3 rounded-2xl font-black uppercase tracking-widest text-xs shadow-xl shadow-emerald-200 hover:bg-emerald-700 transition-all mt-4 sm:mt-5">
-                Submit Application
-              </button>
+
             </div>
           )}
         </div>
 
         {/* Footer Navigation */}
-        <div className="mt-4 sm:mt-6 flex justify-center items-center border-t border-slate-100/50 pt-4 sm:pt-6">
-          {step > 1 ? (
-            <button onClick={handleBack} className="text-slate-400 font-bold uppercase tracking-widest text-xs hover:text-slate-900 flex items-center gap-2">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-              Back
-            </button>
-          ) : (
-            <button onClick={onLogin} className="text-slate-400 font-bold uppercase tracking-widest text-xs hover:text-slate-900">
-              Sign In Instead
-            </button>
-          )}
+        <div
+          className="
+    mt-6
+    border-t border-slate-200/60
+    bg-white/80 backdrop-blur-xl
+    sticky bottom-0
+    h-[88px]          /* FIXED HEIGHT FOR ALL STEPS */
+    px-2 sm:px-4
+    flex items-center
+  "
+        >
+          <div className="w-full grid grid-cols-2 gap-4 items-center">
+            {/* BACK / SECONDARY */}
+            <div>
+              {step > 1 ? (
+                <button
+                  onClick={handleBack}
+                  className="
+            flex items-center gap-2
+            text-slate-400 hover:text-slate-900
+            font-bold uppercase tracking-widest text-xs
+            transition
+          "
+                >
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                    />
+                  </svg>
+                  Back
+                </button>
+              ) : (
+                <button
+                  onClick={onLogin}
+                  className="
+            text-slate-400 hover:text-slate-900
+            font-bold uppercase tracking-widest text-xs
+            transition
+          "
+                >
+                  Sign In Instead
+                </button>
+              )}
+            </div>
+
+            {/* PRIMARY ACTION */}
+            <div className="flex justify-end">
+              {step === 2 && (
+                <button
+                  onClick={handleNext}
+                  className="
+            px-6
+            bg-slate-900 hover:bg-emerald-600
+            text-white
+            h-11
+            rounded-2xl
+            font-extrabold uppercase tracking-widest text-xs
+            shadow-xl
+            transition-all
+          "
+                >
+                  Next Step
+                </button>
+              )}
+
+              {step === 3 && (
+                <button
+                  onClick={() =>
+                    role === 'seller' ? handleNext() : onComplete('buyer')
+                  }
+                  className="
+            px-6
+            bg-slate-900 hover:bg-emerald-600
+            text-white
+            h-11
+            rounded-2xl
+            font-extrabold uppercase tracking-widest text-xs
+            shadow-xl
+            transition-all
+          "
+                >
+                  {role === 'seller' ? 'Next: Compliance' : 'Complete Registration'}
+                </button>
+              )}
+
+              {step === 4 && role === 'seller' && (
+                <button
+                  onClick={() => onComplete('seller')}
+                  className="
+            px-6
+            bg-emerald-600 hover:bg-emerald-700
+            text-white
+            h-11
+            rounded-2xl
+            font-extrabold uppercase tracking-widest text-xs
+            shadow-xl shadow-emerald-200
+            transition-all
+          "
+                >
+                  Submit Application
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </div>
